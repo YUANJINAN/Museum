@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宋韵数字化集成服务平台 - 文创产品商店</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">宋韵数字化集成服务平台</div>
+        <div class="user-status" id="user-status"></div>
+        <div class="nav-buttons">
+            <a class="nav-button" href="index.html"><i>&#x1F3DB;&#xFE0F;</i> 平台首页</a>
+            <a class="nav-button" href="knowledge.html"><i>&#x1F33F;</i> 宋韵四艺数字知识库</a>
+            <a class="nav-button" href="news.html"><i>&#x1F4F0;</i> 《雅宋共话》社区</a>
+            <a class="nav-button" href="origin.html"><i>&#x1F5FA;&#xFE0F;</i> 宋代生活画卷</a>
+            <a class="nav-button" href="graph.html"><i>&#x1F517;</i> 宋韵知识图谱</a>
+            <a class="nav-button active" href="products.html"><i>&#x1F4A1;</i> 文创产品商店</a>
+            <a class="nav-button" href="custom.html"><i>&#x1F3A8;</i> 定制工坊</a>
+        </div>
+    </div>
+
+    <div class="content">
+<div class="content-section active" id="creative-sales">
+    <div class="page-shell page-shell-products">
+        <div class="page-showcase page-showcase-products page-showcase-single">
+            <div class="page-showcase-copy">
+                <div class="page-kicker">文创商店</div>
+                <h2>宋韵文创产品商店</h2>
+                <p>在商品浏览、秒杀专区与我的订单之间切换，完成商品筛选、下单购买和订单状态跟踪。</p>
+            </div>
+        </div>
+	        <section class="page-stage">
+	                <div class="section-header">
+	                    <div>
+	                        <h3>商店浏览</h3>
+	                        <p>浏览文创商品与秒杀内容，并在同一页面内查看和跟踪个人订单状态。</p>
+	                    </div>
+	                </div>
+	            <div class="sales-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="product-browse"><i>&#x1F6D2;</i> 商品浏览</button>
+                </div>
+	                <div class="tab-content active" id="product-browse">
+	                    <h3 class="page-inline-title">文创产品浏览</h3>
+	                    <p class="page-inline-note">在不同商品分区间切换，结合搜索快速定位商品并发起购买。</p>
+	                    <div class="product-search-container">
+                        <input type="text" class="product-search-input" placeholder="输入商品名称进行搜索...">
+                        <button class="product-search-btn"><i>&#x1F50D;</i> 搜索</button>
+                    </div>
+                    <div class="product-tabs">
+                        <div class="product-tab-buttons">
+                            <button class="product-tab-btn active" data-tab="derivative-products"><i>&#x1F9F4;</i> 文创产品</button>
+                            <button class="product-tab-btn" data-tab="flash-sale"><i>&#x26A1;</i> 秒杀专区</button>
+                            <button class="product-tab-btn" data-tab="my-orders"><i>&#x1F4E6;</i> 我的订单</button>
+                        </div>
+                        <div class="product-tab-content active" id="derivative-products"></div>
+                        <div class="product-tab-content" id="flash-sale"></div>
+                        <div class="product-tab-content" id="my-orders"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+    </div>
+<div class="modal" id="purchaseModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-title">填写订单信息</div>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form class="purchase-form" id="purchase-form">
+                <div class="purchase-form-title" id="purchaseProductName"></div>
+                <div class="purchase-form-group">
+                    <label class="purchase-form-label">收货人姓名</label>
+                    <input type="text" id="purchase-name" class="purchase-form-input" placeholder="请输入收货人姓名">
+                </div>
+                <div class="purchase-form-group">
+                    <label class="purchase-form-label">联系电话</label>
+                    <input type="tel" id="purchase-phone" class="purchase-form-input" placeholder="请输入联系电话">
+                </div>
+                <div class="purchase-form-group">
+                    <label class="purchase-form-label">收货地址</label>
+                    <input type="text" id="purchase-address" class="purchase-form-input" placeholder="请输入详细收货地址">
+                </div>
+                <div class="purchase-form-group">
+                    <label class="purchase-form-label">购买数量</label>
+                    <input type="number" id="purchase-quantity" class="purchase-form-input" value="1" min="1">
+                </div>
+                <div class="purchase-form-actions">
+                    <button type="button" class="btn btn-secondary cancel-purchase"><i>&#x274C;</i> 取消</button>
+                    <button type="submit" class="btn btn-primary"><i>&#x1F4B0;</i> 提交订单</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="productDetailModal">
+    <div class="modal-content product-detail-modal-content">
+        <div class="modal-header">
+            <div class="modal-title">商品详情</div>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body product-detail-body">
+            <img id="productDetailImage" src="" alt="商品图片">
+            <div class="product-detail-name" id="productDetailName"></div>
+            <div class="product-detail-price" id="productDetailPrice"></div>
+            <div class="product-detail-meta" id="productDetailMeta"></div>
+            <div class="product-detail-desc" id="productDetailDesc"></div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-primary modal-product-buy-btn" id="productDetailBuyBtn">立即购买</button>
+            </div>
+        </div>
+    </div>
+</div>
+    <script src="app-base.js"></script>
+    <script src="page-products.js"></script>
+    <script src="page-user.js"></script>
+</body>
+</html>

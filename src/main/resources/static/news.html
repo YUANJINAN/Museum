@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宋韵数字化集成服务平台 - 《雅宋共话》社区</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">宋韵数字化集成服务平台</div>
+        <div class="user-status" id="user-status"></div>
+        <div class="nav-buttons">
+            <a class="nav-button" href="index.html"><i>&#x1F3DB;&#xFE0F;</i> 平台首页</a>
+            <a class="nav-button" href="knowledge.html"><i>&#x1F33F;</i> 宋韵四艺数字知识库</a>
+            <a class="nav-button active" href="news.html"><i>&#x1F4F0;</i> 《雅宋共话》社区</a>
+            <a class="nav-button" href="origin.html"><i>&#x1F5FA;&#xFE0F;</i> 宋代生活画卷</a>
+            <a class="nav-button" href="graph.html"><i>&#x1F517;</i> 宋韵知识图谱</a>
+            <a class="nav-button" href="products.html"><i>&#x1F4A1;</i> 文创产品商店</a>
+            <a class="nav-button" href="custom.html"><i>&#x1F3A8;</i> 定制工坊</a>
+        </div>
+    </div>
+
+<div class="content">
+<div class="content-section active" id="news-community">
+    <div class="page-shell page-shell-news">
+        <div class="page-showcase page-showcase-news page-showcase-single">
+            <div class="page-showcase-copy">
+                <div class="page-kicker">社区互动</div>
+                <h2>《雅宋共话》社区</h2>
+                <p>围绕宋韵资讯发布、内容浏览、互动记录与自主发帖展开交流，形成更完整的社区参与场景。</p>
+            </div>
+        </div>
+	        <section class="page-stage">
+	            <div class="section-header">
+	                <div>
+	                    <h3>社区内容流</h3>
+	                    <p>在推荐、最新、互动档案与自主发布之间切换，查看社区动态并参与内容交流。</p>
+	                </div>
+	            </div>
+            <div class="news-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="recommend"><i>&#x1F31F;</i> 宋潮美学线下活动资讯</button>
+                    <button class="tab-btn" data-tab="latest"><i>&#x1F195;</i> 宋韵四艺小知识</button>
+                    <button class="tab-btn" data-tab="activity"><i>&#x1F4CB;</i> 我的互动</button>
+                    <button class="tab-btn" data-tab="publish"><i>&#x270D;&#xFE0F;</i> 发布宋潮资讯</button>
+                </div>
+                <div class="tab-content active" id="recommend">
+                    <div class="news-container"></div>
+                </div>
+                <div class="tab-content" id="latest">
+                    <div class="news-container"></div>
+                </div>
+                <div class="tab-content" id="activity">
+                    <div class="news-activity-panel" id="news-activity-panel">
+                        <div class="news-activity-hero">
+                            <div class="news-activity-copy">
+                                <div class="news-activity-kicker">互动档案</div>
+                                <h4 id="news-activity-headline">登录后查看你的社区足迹</h4>
+                            </div>
+                            <div class="news-activity-toolbar" id="news-activity-toolbar">
+                                <button type="button" class="activity-filter-chip active" data-activity-filter="liked">点赞</button>
+                                <button type="button" class="activity-filter-chip" data-activity-filter="favorite">收藏</button>
+                                <button type="button" class="activity-filter-chip" data-activity-filter="published">发布</button>
+                                <button type="button" class="activity-filter-chip" data-activity-filter="comment">评论</button>
+                                <button type="button" class="activity-filter-chip" data-activity-filter="follow">关注</button>
+                            </div>
+                        </div>
+                        <div class="news-activity-summary" id="news-activity-summary"></div>
+                        <div class="news-activity-stage-head" id="news-activity-stage-head">
+                            <div>
+                                <h4 id="news-activity-stage-title">我的点赞</h4>
+                            </div>
+                            <span class="news-activity-badge" id="news-activity-stage-count">0</span>
+                        </div>
+                        <section class="news-activity-stage" id="news-activity-stage">
+                            <div class="news-activity-stage-body" id="news-activity-stage-body"></div>
+                        </section>
+                    </div>
+                </div>
+                <div class="tab-content" id="publish">
+                    <form class="user-form" id="news-publish-form">
+                        <div class="form-group">
+                            <label for="news-title">资讯标题</label>
+                            <input type="text" id="news-title" placeholder="请输入资讯标题">
+                        </div>
+                        <div class="form-group">
+                            <label for="news-content">资讯内容</label>
+                            <textarea id="news-content" rows="10" placeholder="请输入资讯内容"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="news-tags">标签（用逗号分隔）</label>
+                            <input type="text" id="news-tags" placeholder="例如：宋潮美学线下活动资讯、宋韵四艺小知识">
+                        </div>
+                        <div class="form-group">
+                            <label for="news-type">资讯分类</label>
+                            <select id="news-type">
+                                <option value="latest">宋韵四艺小知识</option>
+                                <option value="recommend">宋潮美学线下活动资讯</option>
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="reset" class="btn btn-secondary"><i>&#x1F5D1;</i> 清空</button>
+                            <button type="submit" class="btn btn-primary" id="news-submit-btn"><i>&#x2705;</i> 发布</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+    </div>
+
+<div class="modal" id="newsDetailModal">
+    <div class="modal-content news-detail-modal-content">
+        <div class="modal-header">
+            <div class="modal-title">资讯详情</div>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body news-detail-body">
+            <div class="news-detail-head">
+                <div class="news-detail-title" id="newsDetailTitle"></div>
+                <div class="news-detail-meta">
+                    <span id="newsDetailAuthor"></span>
+                    <span id="newsDetailDate"></span>
+                </div>
+            </div>
+            <div class="news-detail-content" id="newsDetailContent"></div>
+        </div>
+    </div>
+</div>
+
+    <script src="app-base.js"></script>
+    <script src="page-news.js"></script>
+    <script src="page-user.js"></script>
+</body>
+</html>

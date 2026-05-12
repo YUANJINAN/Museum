@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宋韵数字化集成服务平台 - &#x5B8B;&#x97F5;&#x77E5;&#x8BC6;&#x56FE;&#x8C31;</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">宋韵数字化集成服务平台</div>
+        <div class="user-status" id="user-status"></div>
+        <div class="nav-buttons">
+            <a class="nav-button" href="index.html"><i>&#x1F3DB;&#xFE0F;</i> &#x5E73;&#x53F0;&#x9996;&#x9875;</a>
+            <a class="nav-button" href="knowledge.html"><i>&#x1F33F;</i> &#x5B8B;&#x97F5;&#x56DB;&#x827A;&#x6570;&#x5B57;&#x77E5;&#x8BC6;&#x5E93;</a>
+            <a class="nav-button" href="news.html"><i>&#x1F4F0;</i> &#x300A;&#x96C5;&#x5B8B;&#x5171;&#x8BDD;&#x300B;&#x793E;&#x533A;</a>
+            <a class="nav-button" href="origin.html"><i>&#x1F5FA;&#xFE0F;</i> &#x5B8B;&#x4EE3;&#x751F;&#x6D3B;&#x753B;&#x5377;</a>
+            <a class="nav-button active" href="graph.html"><i>&#x1F517;</i> &#x5B8B;&#x97F5;&#x77E5;&#x8BC6;&#x56FE;&#x8C31;</a>
+            <a class="nav-button" href="products.html"><i>&#x1F4A1;</i> &#x6587;&#x521B;&#x4EA7;&#x54C1;&#x5546;&#x5E97;</a>
+            <a class="nav-button" href="custom.html"><i>&#x1F3A8;</i> &#x5B9A;&#x5236;&#x5DE5;&#x574A;</a>
+        </div>
+    </div>
+
+    <div class="content">
+<div class="content-section active" id="relation-graph">
+            <div class="page-shell page-shell-graph">
+                <div class="page-showcase page-showcase-graph page-showcase-single">
+                    <div class="page-showcase-copy">
+                        <div class="page-kicker">关系图谱</div>
+                        <h2>宋韵知识图谱</h2>
+                        <p>通过节点关系、摘要卡片与详情说明查看文化主题之间的连接路径，辅助理解宋韵内容脉络。</p>
+                    </div>
+                </div>
+                <div class="page-dual-layout page-dual-layout-graph">
+	                    <section class="page-stage">
+	                        <div class="section-header">
+	                            <div>
+	                                <h3>图谱预览</h3>
+	                                <p>先查看图谱整体示意，建立节点和关系结构的基础印象。</p>
+	                            </div>
+	                        </div>
+                        <div class="graph-preview"><img src="./fyimage/zs.jpg" alt="&#x5173;&#x7cfb;&#x56FE;&#x8C31;&#x9884;&#x89C8;" /></div>
+                    </section>
+	                    <section class="page-stage">
+	                        <div class="section-header">
+	                            <div>
+	                                <h3>实时关系图谱</h3>
+	                                <p>在实时图谱中点击节点查看摘要、关系连接与主题延展内容。</p>
+	                            </div>
+	                        </div>
+                        <div id="graph-data" class="graph-data"></div>
+                    </section>
+                </div>
+            </div>
+</div>
+    </div>
+
+    <script src="app-base.js"></script>
+    <script src="page-graph.js"></script>
+    <script src="page-user.js"></script>
+</body>
+</html>

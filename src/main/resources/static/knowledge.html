@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宋韵数字化集成服务平台 - &#x5B8B;&#x97F5;&#x56DB;&#x827A;&#x6570;&#x5B57;&#x77E5;&#x8BC6;&#x5E93;</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">宋韵数字化集成服务平台</div>
+        <div class="user-status" id="user-status"></div>
+        <div class="nav-buttons">
+            <a class="nav-button" href="index.html"><i>&#x1F3DB;&#xFE0F;</i> &#x5E73;&#x53F0;&#x9996;&#x9875;</a>
+            <a class="nav-button active" href="knowledge.html"><i>&#x1F33F;</i> &#x5B8B;&#x97F5;&#x56DB;&#x827A;&#x6570;&#x5B57;&#x77E5;&#x8BC6;&#x5E93;</a>
+            <a class="nav-button" href="news.html"><i>&#x1F4F0;</i> &#x300A;&#x96C5;&#x5B8B;&#x5171;&#x8BDD;&#x300B;&#x793E;&#x533A;</a>
+            <a class="nav-button" href="origin.html"><i>&#x1F5FA;&#xFE0F;</i> &#x5B8B;&#x4EE3;&#x751F;&#x6D3B;&#x753B;&#x5377;</a>
+            <a class="nav-button" href="graph.html"><i>&#x1F517;</i> &#x5B8B;&#x97F5;&#x77E5;&#x8BC6;&#x56FE;&#x8C31;</a>
+            <a class="nav-button" href="products.html"><i>&#x1F4A1;</i> &#x6587;&#x521B;&#x4EA7;&#x54C1;&#x5546;&#x5E97;</a>
+            <a class="nav-button" href="custom.html"><i>&#x1F3A8;</i> &#x5B9A;&#x5236;&#x5DE5;&#x574A;</a>
+        </div>
+    </div>
+
+    <div class="content">
+<div class="content-section active" id="herb-query">
+    <div class="page-shell page-shell-knowledge">
+        <div class="page-showcase page-showcase-knowledge page-showcase-single">
+            <div class="page-showcase-copy">
+                <div class="page-kicker">知识资源</div>
+                <h2>宋韵四艺数字知识库</h2>
+                <p>按技艺门类浏览宋韵知识条目，查看图片、分类信息与详细介绍，快速建立内容检索与学习入口。</p>
+            </div>
+        </div>
+	        <section class="page-stage">
+	            <div class="section-header">
+	                <div>
+	                    <h3>按技艺浏览</h3>
+	                    <p>按不同宋韵技艺门类筛选知识内容，查看对应条目、图片和扩展介绍。</p>
+	                </div>
+	            </div>
+            <div class="filter-container">
+                <div class="filter-item active" data-category="all">&#x5168;&#x90E8;</div>
+                <div class="filter-item" data-category="tonic">&#x6253;&#x94C1;&#x82B1;&#x6280;&#x827A;</div>
+                <div class="filter-item" data-category="heat-clearing">&#x6C5D;&#x74F7;&#x70E7;&#x5236;&#x6280;&#x827A;</div>
+                <div class="filter-item" data-category="wind-dispelling">&#x5B8B;&#x4EE3;&#x70B9;&#x8336;&#x6280;&#x827A;</div>
+                <div class="filter-item" data-category="blood-activating">&#x6728;&#x7248;&#x5E74;&#x753B;&#x6280;&#x827A;</div>
+            </div>
+            <div class="herb-grid" id="herb-container"></div>
+        </section>
+    </div>
+</div>
+    </div>
+
+<div class="modal" id="imageModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <div class="modal-title">&#x56FE;&#x7247;&#x9884;&#x89C8;</div>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <img id="modalImage" src="" alt="&#x56FE;&#x7247;&#x9884;&#x89C8;" style="width: 100%; border-radius: 10px;">
+            <div style="margin-top: 15px; font-size: 18px; font-weight: 500;" id="modalImageTitle"></div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="knowledgeDetailModal">
+    <div class="modal-content knowledge-detail-modal-content">
+        <div class="modal-header">
+            <div class="modal-title">&#x8BE6;&#x7EC6;&#x4ECB;&#x7ECD;</div>
+            <button class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body knowledge-detail-body">
+            <img id="knowledgeDetailImage" src="" alt="&#x77E5;&#x8BC6;&#x5185;&#x5BB9;&#x56FE;&#x7247;">
+            <div class="knowledge-detail-title" id="knowledgeDetailTitle"></div>
+            <div class="knowledge-detail-meta">
+                <span class="knowledge-detail-tag" id="knowledgeDetailCategory"></span>
+                <span id="knowledgeDetailDate"></span>
+            </div>
+            <div class="knowledge-detail-desc" id="knowledgeDetailDesc"></div>
+        </div>
+    </div>
+</div>
+
+<script src="app-base.js"></script>
+<script src="page-knowledge.js"></script>
+<script src="page-user.js"></script>
+</body>
+</html>

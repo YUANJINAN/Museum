@@ -1,0 +1,214 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宋韵数字化集成服务平台 - 定制工坊</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sidebar">
+    <div class="logo">宋韵数字化集成服务平台</div>
+    <div class="user-status" id="user-status"></div>
+    <div class="nav-buttons">
+        <a class="nav-button" href="index.html"><i>&#x1F3DB;&#xFE0F;</i> 平台首页</a>
+        <a class="nav-button" href="knowledge.html"><i>&#x1F33F;</i> 宋韵四艺数字知识库</a>
+        <a class="nav-button" href="news.html"><i>&#x1F4F0;</i> 《雅宋共话》社区</a>
+        <a class="nav-button" href="origin.html"><i>&#x1F5FA;&#xFE0F;</i> 宋代生活画卷</a>
+        <a class="nav-button" href="graph.html"><i>&#x1F517;</i> 宋韵知识图谱</a>
+        <a class="nav-button" href="products.html"><i>&#x1F4A1;</i> 文创产品商店</a>
+        <a class="nav-button active" href="custom.html"><i>&#x1F3A8;</i> 定制工坊</a>
+    </div>
+</div>
+
+<div class="content">
+    <section class="content-section active" id="custom-platform">
+        <div class="custom-hero">
+            <div>
+                <div class="custom-hero-kicker">文化知识资源 + 需求对接平台</div>
+                <h2>非遗定制工坊</h2>
+                <p>结合模板选择、文化资源、AI 设计草案与订单流转能力，完成非遗文创定制需求提交和进度查看。</p>
+            </div>
+            <div class="custom-hero-metrics">
+                <button type="button" class="custom-metric-card custom-metric-action" data-tab-target="custom-workbench-tab">
+                    <div class="custom-metric-value" id="custom-template-count">0</div>
+                    <div class="custom-metric-label">可选模板</div>
+                </button>
+                <button type="button" class="custom-metric-card custom-metric-action" data-tab-target="custom-orders-tab">
+                    <div class="custom-metric-value" id="custom-order-count">0</div>
+                    <div class="custom-metric-label">我的定制单</div>
+                </button>
+            </div>
+        </div>
+
+        <div class="product-tabs custom-page-tabs">
+            <div class="product-tab-buttons">
+                <button class="product-tab-btn active" data-tab="custom-workbench-tab"><i>&#x1F3A8;</i> 模板工坊</button>
+                <button class="product-tab-btn" data-tab="custom-resource-tab"><i>&#x1F4DA;</i> 文化资源</button>
+                <button class="product-tab-btn" data-tab="custom-orders-tab"><i>&#x1F4E6;</i> 我的订单</button>
+            </div>
+
+            <div class="product-tab-content active" id="custom-workbench-tab">
+                <div class="custom-builder-grid">
+                    <div class="custom-column">
+	                        <section class="custom-panel">
+	                            <div class="custom-panel-head">
+	                                <div>
+	                                    <h3>1. 选择模板</h3>
+	                                    <p>先从现有非遗文创模板中选择方向，作为后续需求填写与 AI 生成的基础。</p>
+	                                </div>
+	                            </div>
+                            <div class="custom-template-grid" id="custom-template-grid"></div>
+                        </section>
+                    </div>
+
+                    <div class="custom-column custom-sticky-column">
+	                        <section class="custom-panel custom-scroll-panel custom-demand-panel">
+	                            <div class="custom-panel-head">
+	                                <div>
+	                                    <h3>2. 提交定制需求</h3>
+	                                    <p>围绕创意说明、文化元素、规格预算与收货信息整理完整定制需求。</p>
+	                                </div>
+	                            </div>
+                            <form id="custom-order-form" class="custom-form">
+                                <input type="hidden" id="custom-template-id">
+                                <div class="custom-selection-card">
+                                    <div class="custom-selection-label">当前模板</div>
+                                    <div class="custom-selection-title" id="custom-selection-title">未选择</div>
+                                    <div class="custom-selection-meta" id="custom-selection-meta">请先从左侧选择模板，再填写定制需求。</div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="custom-title">定制作品名称</label>
+                                    <input type="text" id="custom-title" placeholder="例如：雨过天青茶礼套装">
+                                </div>
+                                <div class="form-group">
+                                    <label for="custom-idea">文化创意说明</label>
+                                    <textarea id="custom-idea" rows="3" placeholder="描述你想表达的文化故事、使用场景和整体调性"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="custom-elements">希望融合的文化元素</label>
+                                    <textarea id="custom-elements" rows="3" placeholder="例如：天青釉色、开片纹、宋代诗句、门神纹样"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="custom-assets">自带素材说明</label>
+                                    <textarea id="custom-assets" rows="3" placeholder="例如：品牌 logo、插画草图、照片、文案等"></textarea>
+                                </div>
+                                <div class="custom-form-row">
+                                    <div class="form-group">
+                                        <label for="custom-color">配色偏好</label>
+                                        <input type="text" id="custom-color" placeholder="例如：天青、朱红、暖金">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="custom-size">尺寸/规格备注</label>
+                                        <input type="text" id="custom-size" placeholder="例如：礼盒 25cm x 18cm">
+                                    </div>
+                                </div>
+                                <div class="custom-form-row">
+                                    <div class="form-group">
+                                        <label for="custom-budget">预算（元）</label>
+                                        <input type="number" id="custom-budget" min="1" step="0.01" placeholder="选填">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="custom-quantity">数量</label>
+                                        <input type="number" id="custom-quantity" min="1" max="20" value="1">
+                                    </div>
+                                </div>
+
+                                <div class="custom-ai-block">
+                                    <div class="custom-ai-head">
+                                        <div>
+                                            <div class="custom-mini-title">AI 文案与草图</div>
+                                        </div>
+                                        <div class="custom-ai-actions">
+                                            <button type="button" class="btn btn-secondary" id="custom-ai-generate-btn">AI 生成文案方案</button>
+                                            <button type="button" class="btn btn-secondary" id="custom-ai-image-btn">AI 生成草图图像</button>
+                                            <button type="button" class="btn btn-primary" id="custom-ai-save-btn">一键保存进订单</button>
+                                        </div>
+                                    </div>
+                                    <div class="custom-ai-result" id="custom-ai-result">
+                                        <div class="empty-state">选择模板并填写基础创意后，可在这里生成 AI 设计草案。</div>
+                                    </div>
+                                    <div class="custom-ai-image-result" id="custom-ai-image-result">
+                                        <div class="empty-state">生成草图图像后，这里会展示文创概念草图。</div>
+                                    </div>
+                                    <div class="custom-ai-save-hint" id="custom-ai-save-hint">生成 AI 结果后，可点击“一键保存进订单”，提交后会随订单一起存档。</div>
+                                </div>
+
+                                <div class="custom-form-divider">收货信息</div>
+                                <div class="form-group">
+                                    <label for="custom-receiver-name">收货人</label>
+                                    <input type="text" id="custom-receiver-name" placeholder="请输入收货人姓名">
+                                </div>
+                                <div class="form-group">
+                                    <label for="custom-receiver-phone">联系电话</label>
+                                    <input type="tel" id="custom-receiver-phone" placeholder="请输入联系电话">
+                                </div>
+                                <div class="form-group">
+                                    <label for="custom-receiver-address">收货地址</label>
+                                    <textarea id="custom-receiver-address" rows="2" placeholder="请输入详细收货地址"></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary" id="custom-submit-btn">提交定制订单</button>
+                                </div>
+                            </form>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-tab-content" id="custom-resource-tab">
+                <div class="custom-column">
+	                    <section class="custom-panel">
+	                        <div class="custom-panel-head">
+	                            <div>
+	                                <h3>文化知识资源</h3>
+	                                <p>查看当前模板关联的文化背景、资源摘要与知识支持内容，辅助完善定制方向。</p>
+	                            </div>
+                            <button type="button" class="btn btn-secondary" data-tab-target="custom-workbench-tab">去切换模板</button>
+                        </div>
+                        <div class="custom-selection-card custom-resource-selected">
+                            <div class="custom-selection-label">当前资源模板</div>
+                            <div class="custom-selection-title" id="custom-resource-selection-title">未选择</div>
+                            <div class="custom-selection-meta" id="custom-resource-selection-meta">请选择模板后查看对应知识资源。</div>
+                        </div>
+                        <div class="custom-resource-summary" id="custom-resource-summary">
+                            <div class="empty-state">请选择一个定制模板</div>
+                        </div>
+                    </section>
+
+	                    <section class="custom-panel">
+	                        <div class="custom-panel-head">
+	                            <div>
+	                                <h3>知识条目推荐</h3>
+	                                <p>基于已选模板补充相关知识条目，方便继续查阅技艺、纹样和文化线索。</p>
+	                            </div>
+	                        </div>
+                        <div class="custom-knowledge-list" id="custom-knowledge-list"></div>
+                    </section>
+
+                </div>
+            </div>
+
+            <div class="product-tab-content" id="custom-orders-tab">
+	                <section class="custom-panel custom-orders-panel">
+	                    <div class="custom-panel-head">
+	                        <div>
+	                            <h3>我的定制订单</h3>
+	                            <p>集中查看定制订单状态、阶段进展、AI 参考图与订单详情信息。</p>
+	                        </div>
+	                        <button type="button" class="btn btn-secondary" id="custom-refresh-orders">刷新订单</button>
+	                    </div>
+                    <div id="custom-orders-list"></div>
+                </section>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="app-base.js"></script>
+<script src="page-custom-v2.js"></script>
+<script src="page-user.js"></script>
+</body>
+</html>

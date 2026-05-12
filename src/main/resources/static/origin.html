@@ -1,0 +1,165 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宋韵数字化集成服务平台 - &#x5B8B;&#x4EE3;&#x751F;&#x6D3B;&#x753B;&#x5377;</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">宋韵数字化集成服务平台</div>
+        <div class="user-status" id="user-status"></div>
+        <div class="nav-buttons">
+            <a class="nav-button" href="index.html"><i>&#x1F3DB;&#xFE0F;</i> &#x5E73;&#x53F0;&#x9996;&#x9875;</a>
+            <a class="nav-button" href="knowledge.html"><i>&#x1F33F;</i> &#x5B8B;&#x97F5;&#x56DB;&#x827A;&#x6570;&#x5B57;&#x77E5;&#x8BC6;&#x5E93;</a>
+            <a class="nav-button" href="news.html"><i>&#x1F4F0;</i> &#x300A;&#x96C5;&#x5B8B;&#x5171;&#x8BDD;&#x300B;&#x793E;&#x533A;</a>
+            <a class="nav-button active" href="origin.html"><i>&#x1F5FA;&#xFE0F;</i> &#x5B8B;&#x4EE3;&#x751F;&#x6D3B;&#x753B;&#x5377;</a>
+            <a class="nav-button" href="graph.html"><i>&#x1F517;</i> &#x5B8B;&#x97F5;&#x77E5;&#x8BC6;&#x56FE;&#x8C31;</a>
+            <a class="nav-button" href="products.html"><i>&#x1F4A1;</i> &#x6587;&#x521B;&#x4EA7;&#x54C1;&#x5546;&#x5E97;</a>
+            <a class="nav-button" href="custom.html"><i>&#x1F3A8;</i> &#x5B9A;&#x5236;&#x5DE5;&#x574A;</a>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="content-section active" id="origin-visualization">
+            <div class="page-shell page-shell-origin">
+                <div class="page-showcase page-showcase-origin page-showcase-single">
+                    <div class="page-showcase-copy">
+                        <div class="page-kicker">画卷浏览</div>
+                        <h2>宋代生活画卷</h2>
+                        <p>通过长卷浏览、高清细节查看与问题反馈入口，串联宋代城市生活场景、人物活动与日常细节。</p>
+                    </div>
+                </div>
+                <div class="page-dual-layout page-dual-layout-origin">
+	                    <section class="page-stage page-stage-visual">
+	                        <div class="section-header">
+	                            <div>
+	                                <h3>长卷展示</h3>
+	                                <p>浏览宋代生活长卷主画面，并可点击放大查看更丰富的场景细节。</p>
+	                            </div>
+	                        </div>
+                        <div class="map-container origin-preview-surface" id="origin-preview-trigger" tabindex="0" role="button" aria-label="点击放大查看宋代生活画卷">
+                            <img src="./fyimage/hj.jpg" class="origin-preview-trigger" style="width: 100%;" alt="&#x5B8B;&#x4EE3;&#x751F;&#x6D3B;&#x753B;&#x5377;" />
+                            <div class="origin-preview-hint">点击查看高清细节</div>
+                        </div>
+                    </section>
+	                    <section class="page-stage page-stage-report">
+	                        <div class="section-header">
+	                            <div>
+	                                <h3>问题反馈</h3>
+	                                <p>若发现画卷展示或相关内容存在问题，可在这里提交反馈信息。</p>
+	                            </div>
+	                        </div>
+                        <div class="form-actions">
+                            <button class="report-btn">&#x62A5;&#x544A;&#x5730;&#x56FE;/&#x56FE;&#x8868;&#x9519;&#x8BEF;</button>
+                        </div>
+                        <div class="report-form" style="display: none; margin-top: 20px;">
+                            <form class="user-form" id="report-form">
+                                <div class="form-group">
+                                    <label for="report-type">&#x9519;&#x8BEF;&#x7C7B;&#x578B;</label>
+                                    <select id="report-type">
+                                        <option value="data">&#x6570;&#x636E;&#x9519;&#x8BEF;</option>
+                                        <option value="position">&#x4F4D;&#x7F6E;&#x9519;&#x8BEF;</option>
+                                        <option value="display">&#x663E;&#x793A;&#x9519;&#x8BEF;</option>
+                                        <option value="other">&#x5176;&#x4ED6;&#x95EE;&#x9898;</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="report-detail">&#x9519;&#x8BEF;&#x63CF;&#x8FF0;</label>
+                                    <textarea id="report-detail" rows="5" placeholder="&#x8BF7;&#x8BE6;&#x7EC6;&#x63CF;&#x8FF0;&#x60A8;&#x53D1;&#x73B0;&#x7684;&#x95EE;&#x9898;"></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label for="report-contact">&#x8054;&#x7CFB;&#x65B9;&#x5F0F;&#xFF08;&#x53EF;&#x9009;&#xFF09;</label>
+                                    <input type="text" id="report-contact" placeholder="&#x90AE;&#x7BB1;&#x6216;&#x624B;&#x673A;&#x53F7;">
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-secondary cancel-report"><i>&#x274C;</i> &#x53D6;&#x6D88;</button>
+                                    <button type="submit" class="btn btn-primary"><i>&#x1F4E9;</i> &#x63D0;&#x4EA4;&#x62A5;&#x544A;</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+	                <section class="page-stage origin-insight-panel">
+	                    <div class="section-header">
+	                        <div>
+	                            <h3>画卷场景导览</h3>
+	                            <p>从交通、商贸、人物与器物等角度拆解画卷内容，帮助快速把握核心场景。</p>
+	                        </div>
+	                    </div>
+                    <div class="origin-insight-grid">
+                        <article class="origin-insight-card">
+                            <div class="origin-insight-kicker">交通流线</div>
+                            <h4>桥市与舟楫往来</h4>
+                            <p>桥梁、舟船、驮运与步行人流交织，呈现出宋代城市水陆切换频繁、商业运输高效的日常节奏。</p>
+                        </article>
+                        <article class="origin-insight-card">
+                            <div class="origin-insight-kicker">街肆经营</div>
+                            <h4>沿街店铺与即时消费</h4>
+                            <p>茶坊、酒肆、脚店与摊贩连续排布，体现门店经济与临街消费已经成为城市生活的重要组成。</p>
+                        </article>
+                        <article class="origin-insight-card">
+                            <div class="origin-insight-kicker">公共空间</div>
+                            <h4>市民往来与开放街景</h4>
+                            <p>士人、商旅、脚夫、妇女与儿童共同出现在同一街景中，反映出更活跃也更开放的公共生活空间。</p>
+                        </article>
+                        <article class="origin-insight-card">
+                            <div class="origin-insight-kicker">器物细节</div>
+                            <h4>招牌、车舆与日用陈设</h4>
+                            <p>货担、车马、灯笼、招幌与案头器具等细部，共同构成辨识宋代生活方式与职业分工的关键线索。</p>
+                        </article>
+                    </div>
+                </section>
+	                <section class="page-stage origin-insight-panel">
+	                    <div class="section-header">
+	                        <div>
+	                            <h3>生活主题线索</h3>
+	                            <p>围绕城市节奏、社交互动与职业分工整理阅读线索，补充长卷背后的生活逻辑。</p>
+	                        </div>
+	                    </div>
+                    <div class="origin-thread-grid">
+                        <article class="origin-thread-card">
+                            <div class="origin-thread-title">城市节奏</div>
+                            <div class="origin-thread-text">从清晨运输到午间交易，再到夜间灯市，长卷折射出宋代都城全天候运转的商业活力。</div>
+                        </article>
+                        <article class="origin-thread-card">
+                            <div class="origin-thread-title">社交方式</div>
+                            <div class="origin-thread-text">宴饮、点茶、游赏和观演彼此交织，说明宋人将消费、娱乐与社交自然地嵌入城市街景。</div>
+                        </article>
+                        <article class="origin-thread-card">
+                            <div class="origin-thread-title">职业网络</div>
+                            <div class="origin-thread-text">船工、挑夫、店家、摊贩与手工业者共同维系城市运转，也让画卷具有鲜明的职业群像特征。</div>
+                        </article>
+                        <article class="origin-thread-card">
+                            <div class="origin-thread-title">观察建议</div>
+                            <div class="origin-thread-text">可重点留意桥下舟船、临街招牌、店内桌案和人物动作，它们最能体现宋代生活的秩序与烟火气。</div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="originPreviewModal">
+        <div class="modal-content origin-preview-modal-content">
+            <div class="modal-header">
+                <div class="modal-title">宋代生活画卷</div>
+                <button class="modal-close" type="button" aria-label="关闭预览">&times;</button>
+            </div>
+            <div class="modal-body origin-preview-modal-body">
+                <div class="origin-preview-frame">
+                    <img id="originPreviewImage" src="" alt="宋代生活画卷高清预览">
+                </div>
+                <div class="origin-preview-note">可放大查看长卷中的人物往来、桥市交通、店铺经营与器物陈设等生活场景细节。</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app-base.js"></script>
+    <script src="page-origin.js"></script>
+    <script src="page-user.js"></script>
+</body>
+</html>

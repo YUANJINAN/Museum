@@ -1,0 +1,394 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宋韵数字化集成服务平台 - 管理员中心</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-page">
+<div class="admin-login" id="admin-login-panel">
+    <div class="admin-login-shell">
+        <div class="admin-login-intro">
+            <div class="admin-login-kicker">Admin Console</div>
+            <h1>管理员中心</h1>
+            <div class="admin-login-highlights">
+                <div class="admin-login-highlight">
+                    <strong>内容治理</strong>
+                    <span>统一处理知识条目、资讯发布和用户侧反馈。</span>
+                </div>
+                <div class="admin-login-highlight">
+                    <strong>业务追踪</strong>
+                    <span>同时查看商城订单和定制工坊派单进度。</span>
+                </div>
+                <div class="admin-login-highlight">
+                    <strong>数据总览</strong>
+                    <span>在仪表盘里快速把握核心模块和趋势变化。</span>
+                </div>
+            </div>
+        </div>
+        <form class="admin-login-card" id="admin-login-form">
+            <h2>管理员登录</h2>
+            <p class="admin-login-tip">仅管理员账号可进入后台管理端</p>
+            <label class="admin-login-label" for="admin-username">账号</label>
+            <input class="admin-login-input" id="admin-username" type="text" autocomplete="username" placeholder="请输入管理员账号">
+            <label class="admin-login-label" for="admin-password">密码</label>
+            <input class="admin-login-input" id="admin-password" type="password" autocomplete="current-password" placeholder="请输入密码">
+            <div class="admin-login-error" id="admin-login-error"></div>
+            <button type="submit" class="btn btn-primary">登录后台</button>
+        </form>
+    </div>
+</div>
+
+<div class="admin-shell" id="admin-layout" hidden>
+    <div class="sidebar">
+        <div class="logo">宋韵数字化集成服务平台</div>
+        <div class="user-status" id="user-status"></div>
+        <div class="nav-buttons" id="admin-menu">
+            <button type="button" class="nav-button admin-menu-item active" data-target="dashboard-section"><i>&#x1F4CA;</i> 仪表盘</button>
+            <button type="button" class="nav-button admin-menu-item" data-target="users-section"><i>&#x1F465;</i> 用户管理</button>
+            <button type="button" class="nav-button admin-menu-item" data-target="knowledge-section"><i>&#x1F4DA;</i> 知识库管理</button>
+            <button type="button" class="nav-button admin-menu-item" data-target="posts-section"><i>&#x1F4F0;</i> 资讯管理</button>
+            <button type="button" class="nav-button admin-menu-item" data-target="orders-section"><i>&#x1F9FE;</i> 订单管理</button>
+            <button type="button" class="nav-button admin-menu-item" data-target="custom-orders-section"><i>&#x1F3A8;</i> 定制派单</button>
+            <button type="button" class="nav-button admin-menu-item" data-target="reports-section"><i>&#x1F4EE;</i> 报告管理</button>
+        </div>
+        <div class="admin-divider"></div>
+        <div class="nav-buttons admin-side-links">
+            <a class="nav-button" href="index.html"><i>&#x1F464;</i> 用户端首页</a>
+            <a class="nav-button" href="knowledge.html"><i>&#x1F33F;</i> 知识库</a>
+            <a class="nav-button" href="news.html"><i>&#x1F4F0;</i> 社区</a>
+            <a class="nav-button" href="products.html"><i>&#x1F4A1;</i> 商店</a>
+            <a class="nav-button" href="custom.html"><i>&#x1F3A8;</i> 定制工坊</a>
+        </div>
+    </div>
+
+    <div class="content admin-content">
+        <div class="content-section active" id="admin-home">
+            <div class="admin-console-hero">
+                <div class="admin-console-copy">
+                    <div class="admin-console-kicker">管理工作台</div>
+                    <div class="admin-console-title">平台运营总览</div>
+                    <p>统一处理用户、知识库、资讯、订单、定制派单与报告数据，集中完成平台日常运营管理。</p>
+                </div>
+                <div class="admin-console-cards">
+                    <div class="admin-console-card">
+                        <strong>内容维护</strong>
+                        <span>知识库、资讯和报告处理统一收口。</span>
+                    </div>
+                    <div class="admin-console-card">
+                        <strong>订单协同</strong>
+                        <span>商品订单与定制订单在同一后台联动查看。</span>
+                    </div>
+                    <div class="admin-console-card">
+                        <strong>数据监控</strong>
+                        <span>通过仪表盘快速定位异常和运营变化。</span>
+                    </div>
+                </div>
+            </div>
+            <div class="admin-header">
+                <div class="admin-title-wrap">
+                    <h2 id="admin-title">仪表盘</h2>
+                    <div id="admin-user-meta" class="admin-user-meta"></div>
+                    <div class="admin-meta-row">数据更新时间：<span id="admin-last-sync">-</span></div>
+                </div>
+                <div class="admin-actions">
+                    <button type="button" class="btn btn-secondary" id="admin-refresh-all">刷新全部</button>
+                    <button type="button" class="btn btn-primary" id="admin-logout-btn">退出登录</button>
+                </div>
+            </div>
+
+            <section class="admin-section active" id="dashboard-section">
+                <div class="admin-kpi-grid">
+                    <div class="admin-kpi-card"><div class="admin-kpi-label">用户数</div><div class="admin-kpi-value" id="kpi-users">-</div></div>
+                    <div class="admin-kpi-card"><div class="admin-kpi-label">知识条目</div><div class="admin-kpi-value" id="kpi-knowledge">-</div></div>
+                    <div class="admin-kpi-card"><div class="admin-kpi-label">资讯数</div><div class="admin-kpi-value" id="kpi-news">-</div></div>
+                    <div class="admin-kpi-card"><div class="admin-kpi-label">商品数</div><div class="admin-kpi-value" id="kpi-products">-</div></div>
+                    <div class="admin-kpi-card"><div class="admin-kpi-label">订单数</div><div class="admin-kpi-value" id="kpi-orders">-</div></div>
+                    <div class="admin-kpi-card"><div class="admin-kpi-label">报告数</div><div class="admin-kpi-value" id="kpi-reports">-</div></div>
+                    <div class="admin-kpi-card"><div class="admin-kpi-label">图谱节点</div><div class="admin-kpi-value" id="kpi-graph-nodes">-</div></div>
+                    <div class="admin-kpi-card"><div class="admin-kpi-label">图谱关系</div><div class="admin-kpi-value" id="kpi-graph-edges">-</div></div>
+                </div>
+
+                <div class="admin-chart-grid">
+                    <section class="admin-panel admin-chart-panel">
+                        <div class="admin-panel-title">近 8 个月发布与反馈趋势</div>
+                        <canvas id="admin-line-chart" class="admin-chart-canvas" aria-label="趋势折线图"></canvas>
+                        <div class="admin-chart-legend">
+                            <span><i class="chart-dot chart-dot-post"></i>资讯发布</span>
+                            <span><i class="chart-dot chart-dot-report"></i>问题报告</span>
+                        </div>
+                    </section>
+                    <section class="admin-panel admin-chart-panel">
+                        <div class="admin-panel-title">核心模块数据占比</div>
+                        <canvas id="admin-pie-chart" class="admin-chart-canvas" aria-label="模块占比饼图"></canvas>
+                        <div class="admin-chart-legend admin-pie-legend" id="admin-pie-legend"></div>
+                    </section>
+                </div>
+
+                <div class="admin-panels">
+                    <section class="admin-panel">
+                        <div class="admin-panel-title">最近资讯</div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead><tr><th>标题</th><th>类型</th><th>作者</th><th>发布时间</th></tr></thead>
+                                <tbody id="admin-recent-posts"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="admin-panel">
+                        <div class="admin-panel-title">低库存商品</div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead><tr><th>名称</th><th>类型</th><th>库存</th><th>价格</th></tr></thead>
+                                <tbody id="admin-low-stock"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="admin-panel">
+                        <div class="admin-panel-title">最近报告</div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead><tr><th>类型</th><th>详情</th><th>联系方式</th><th>时间</th></tr></thead>
+                                <tbody id="admin-recent-reports"></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section class="admin-section" id="users-section">
+                <div class="admin-toolbar">
+                    <input type="text" id="admin-user-keyword" class="admin-input" placeholder="搜索用户名/邮箱/手机号">
+                    <button type="button" class="btn btn-secondary" id="admin-user-search">搜索</button>
+                    <button type="button" class="btn btn-primary" id="admin-user-refresh">刷新</button>
+                    <span class="admin-toolbar-meta" id="admin-users-count-tip">0 条记录</span>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead><tr><th>ID</th><th>用户名</th><th>显示名</th><th>角色</th><th>状态</th><th>注册时间</th><th>操作</th></tr></thead>
+                        <tbody id="admin-users-body"></tbody>
+                    </table>
+                </div>
+                <div class="admin-pager" data-pager="users">
+                    <button type="button" class="btn btn-secondary btn-mini" id="admin-users-prev">上一页</button>
+                    <span class="admin-pager-info" id="admin-users-page-info">第 1 / 1 页</span>
+                    <button type="button" class="btn btn-secondary btn-mini" id="admin-users-next">下一页</button>
+                </div>
+            </section>
+
+            <section class="admin-section" id="knowledge-section">
+                <div class="admin-panels">
+                    <section class="admin-panel">
+                        <div class="admin-panel-title">分类管理</div>
+                        <form id="admin-category-form" class="admin-inline-form">
+                            <input type="hidden" id="admin-category-id">
+                            <input type="text" id="admin-category-code" class="admin-input" placeholder="分类编码，如 tonic" required>
+                            <input type="text" id="admin-category-name" class="admin-input" placeholder="分类名称" required>
+                            <input type="number" id="admin-category-sort" class="admin-input" placeholder="排序值" min="0" value="0">
+                            <button type="submit" class="btn btn-primary" id="admin-category-submit">新增分类</button>
+                            <button type="button" class="btn btn-secondary" id="admin-category-cancel" hidden>取消编辑</button>
+                        </form>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead><tr><th>ID</th><th>编码</th><th>名称</th><th>排序</th><th>操作</th></tr></thead>
+                                <tbody id="admin-categories-body"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <section class="admin-panel">
+                        <div class="admin-panel-title">条目管理</div>
+                        <div class="admin-toolbar">
+                            <select id="admin-item-category-filter" class="admin-input">
+                                <option value="">全部分类</option>
+                            </select>
+                            <input type="text" id="admin-item-keyword" class="admin-input" placeholder="搜索标题/描述">
+                            <button type="button" class="btn btn-secondary" id="admin-item-search">搜索</button>
+                            <button type="button" class="btn btn-primary" id="admin-item-refresh">刷新</button>
+                            <span class="admin-toolbar-meta" id="admin-items-count-tip">0 条记录</span>
+                        </div>
+                        <form id="admin-item-form" class="admin-inline-form">
+                            <input type="hidden" id="admin-item-id">
+                            <select id="admin-item-category" class="admin-input" required>
+                                <option value="">选择分类</option>
+                            </select>
+                            <input type="text" id="admin-item-title" class="admin-input" placeholder="条目标题" required>
+                            <input type="text" id="admin-item-image-url" class="admin-input" placeholder="图片地址，如 ./fyimage/dth1.png">
+                            <textarea id="admin-item-description" class="admin-input admin-textarea" placeholder="条目描述"></textarea>
+                            <button type="submit" class="btn btn-primary" id="admin-item-submit">新增条目</button>
+                            <button type="button" class="btn btn-secondary" id="admin-item-cancel" hidden>取消编辑</button>
+                        </form>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead><tr><th>ID</th><th>标题</th><th>分类</th><th>图片</th><th>描述</th><th>创建时间</th><th>操作</th></tr></thead>
+                                <tbody id="admin-items-body"></tbody>
+                            </table>
+                        </div>
+                        <div class="admin-pager" data-pager="items">
+                            <button type="button" class="btn btn-secondary btn-mini" id="admin-items-prev">上一页</button>
+                            <span class="admin-pager-info" id="admin-items-page-info">第 1 / 1 页</span>
+                            <button type="button" class="btn btn-secondary btn-mini" id="admin-items-next">下一页</button>
+                        </div>
+                    </section>
+                </div>
+            </section>
+
+            <section class="admin-section" id="posts-section">
+                <div class="admin-toolbar">
+                    <select id="admin-post-type" class="admin-input">
+                        <option value="">全部类型</option>
+                        <option value="recommend">推荐</option>
+                        <option value="latest">最新</option>
+                    </select>
+                    <input type="text" id="admin-post-keyword" class="admin-input" placeholder="搜索标题或内容">
+                    <button type="button" class="btn btn-secondary" id="admin-post-search">搜索</button>
+                    <button type="button" class="btn btn-primary" id="admin-post-refresh">刷新</button>
+                    <span class="admin-toolbar-meta" id="admin-posts-count-tip">0 条记录</span>
+                </div>
+                <div class="admin-panels admin-posts-workbench">
+                    <section class="admin-panel admin-post-entry-panel">
+                        <div class="admin-panel-title">资讯操作</div>
+                        <div class="admin-post-entry-copy">
+                            <strong>在弹窗中新增或编辑资讯</strong>
+                            <p>点击“新增资讯”会打开小弹窗；若要修改现有内容，请在下方列表点击“编辑”，同样会在弹窗中完成修改。</p>
+                        </div>
+                        <div class="admin-btn-row">
+                            <button type="button" class="btn btn-primary" id="admin-post-create">新增资讯</button>
+                        </div>
+                    </section>
+                    <section class="admin-panel admin-post-preview-panel">
+                        <div class="admin-panel-title">详情预览</div>
+                        <div class="admin-post-preview" id="admin-post-preview">
+                            <div class="admin-post-preview-empty">从下方列表中选择一条资讯，或先新增一条资讯，即可在这里查看详情预览。</div>
+                        </div>
+                    </section>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead><tr><th>ID</th><th>标题</th><th>类型</th><th>作者</th><th>发布时间</th><th>操作</th></tr></thead>
+                        <tbody id="admin-posts-body"></tbody>
+                    </table>
+                </div>
+                <div class="admin-pager" data-pager="posts">
+                    <button type="button" class="btn btn-secondary btn-mini" id="admin-posts-prev">上一页</button>
+                    <span class="admin-pager-info" id="admin-posts-page-info">第 1 / 1 页</span>
+                    <button type="button" class="btn btn-secondary btn-mini" id="admin-posts-next">下一页</button>
+                </div>
+            </section>
+
+            <section class="admin-section" id="orders-section">
+                <div class="admin-toolbar">
+                    <button type="button" class="btn btn-primary" id="admin-order-refresh">刷新订单</button>
+                    <span class="admin-toolbar-meta" id="admin-orders-count-tip">0 条记录</span>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead><tr><th>订单号</th><th>商品</th><th>数量</th><th>金额</th><th>收货人</th><th>电话</th><th>状态</th><th>时间</th><th>操作</th></tr></thead>
+                        <tbody id="admin-orders-body"></tbody>
+                    </table>
+                </div>
+                <div class="admin-pager" data-pager="orders">
+                    <button type="button" class="btn btn-secondary btn-mini" id="admin-orders-prev">上一页</button>
+                    <span class="admin-pager-info" id="admin-orders-page-info">第 1 / 1 页</span>
+                    <button type="button" class="btn btn-secondary btn-mini" id="admin-orders-next">下一页</button>
+                </div>
+            </section>
+
+            <section class="admin-section" id="custom-orders-section">
+                <div class="admin-toolbar">
+                    <select id="admin-custom-order-status" class="admin-input">
+                        <option value="">全部状态</option>
+                        <option value="SUBMITTED">待需求对接</option>
+                        <option value="MATCHED">已完成匹配</option>
+                        <option value="DESIGNING">方案设计中</option>
+                        <option value="PRODUCING">制作中</option>
+                        <option value="QUALITY_CHECK">质检中</option>
+                        <option value="SHIPPED">已发货</option>
+                        <option value="COMPLETED">已完成</option>
+                        <option value="CANCELLED">已取消</option>
+                    </select>
+                    <button type="button" class="btn btn-secondary" id="admin-custom-order-search">筛选</button>
+                    <button type="button" class="btn btn-primary" id="admin-custom-order-refresh">刷新派单</button>
+                    <span class="admin-toolbar-meta" id="admin-custom-orders-count-tip">0 条记录</span>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                        <tr>
+                            <th>订单号</th>
+                            <th>作品</th>
+                            <th>技艺</th>
+                            <th>传承人</th>
+                            <th>工匠</th>
+                            <th>状态</th>
+                            <th>收货人</th>
+                            <th>时间</th>
+                            <th>操作</th>
+                        </tr>
+                        </thead>
+                        <tbody id="admin-custom-orders-body"></tbody>
+                    </table>
+                </div>
+                <div class="admin-pager" data-pager="customOrders">
+                    <button type="button" class="btn btn-secondary btn-mini" id="admin-customOrders-prev">上一页</button>
+                    <span class="admin-pager-info" id="admin-customOrders-page-info">第 1 / 1 页</span>
+                    <button type="button" class="btn btn-secondary btn-mini" id="admin-customOrders-next">下一页</button>
+                </div>
+            </section>
+
+            <section class="admin-section" id="reports-section">
+                <div class="admin-toolbar">
+                    <button type="button" class="btn btn-primary" id="admin-report-refresh">刷新报告</button>
+                    <span class="admin-toolbar-meta" id="admin-reports-count-tip">0 条记录</span>
+                </div>
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead><tr><th>ID</th><th>类型</th><th>详情</th><th>联系方式</th><th>时间</th><th>操作</th></tr></thead>
+                        <tbody id="admin-reports-body"></tbody>
+                    </table>
+                </div>
+                <div class="admin-pager" data-pager="reports">
+                    <button type="button" class="btn btn-secondary btn-mini" id="admin-reports-prev">上一页</button>
+                    <span class="admin-pager-info" id="admin-reports-page-info">第 1 / 1 页</span>
+                    <button type="button" class="btn btn-secondary btn-mini" id="admin-reports-next">下一页</button>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="adminPostModal">
+    <div class="modal-content admin-post-modal-content">
+        <div class="modal-header">
+            <div class="admin-post-modal-head">
+                <div class="modal-title" id="admin-post-modal-title">新增资讯</div>
+                <div class="admin-toolbar-meta" id="admin-post-form-tip">在弹窗内完成资讯标题、分类、标签和正文编辑。</div>
+            </div>
+            <button class="modal-close" type="button" id="admin-post-modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="admin-post-form" class="admin-inline-form admin-post-modal-form">
+                <input type="hidden" id="admin-post-id">
+                <select id="admin-post-form-type" class="admin-input" required>
+                    <option value="latest">宋韵四艺小知识</option>
+                    <option value="recommend">宋潮美学线下活动资讯</option>
+                </select>
+                <input type="text" id="admin-post-title" class="admin-input" placeholder="资讯标题" required>
+                <input type="text" id="admin-post-tags" class="admin-input" placeholder="标签，多个标签用逗号分隔">
+                <textarea id="admin-post-content" class="admin-input admin-textarea" placeholder="资讯内容" required></textarea>
+                <div class="admin-post-modal-actions">
+                    <button type="submit" class="btn btn-primary" id="admin-post-submit">新增资讯</button>
+                    <button type="button" class="btn btn-secondary" id="admin-post-cancel">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+    <script src="app-base.js"></script>
+    <script src="page-admin.js"></script>
+</body>
+</html>
